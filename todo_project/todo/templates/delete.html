@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Task</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI', sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg, #6a11cb, #2575fc);
+            overflow:hidden;
+        }
+
+        .background-blur{
+            position:absolute;
+            width:300px;
+            height:300px;
+            background:rgba(255,255,255,0.15);
+            border-radius:50%;
+            filter:blur(80px);
+        }
+
+        .blur1{
+            top:-80px;
+            left:-80px;
+        }
+
+        .blur2{
+            bottom:-80px;
+            right:-80px;
+        }
+
+        .container{
+            position:relative;
+            width:460px;
+            padding:40px;
+            border-radius:25px;
+            backdrop-filter:blur(20px);
+            background:rgba(255,255,255,0.15);
+            border:1px solid rgba(255,255,255,0.2);
+            box-shadow:0 8px 32px rgba(0,0,0,0.2);
+            text-align:center;
+            color:white;
+        }
+
+        h2{
+            font-size:32px;
+            font-weight:600;
+            margin-bottom:20px;
+        }
+
+        .message{
+            font-size:18px;
+            line-height:1.7;
+            margin-bottom:30px;
+            color:rgba(255,255,255,0.9);
+        }
+
+        .task-name{
+            font-weight:700;
+            color:white;
+            word-break:break-word;
+        }
+
+        .buttons{
+            display:flex;
+            justify-content:center;
+            gap:15px;
+            flex-wrap:wrap;
+        }
+
+        button{
+            border:none;
+            padding:14px 24px;
+            border-radius:14px;
+            background:#ff4d6d;
+            color:white;
+            font-size:16px;
+            font-weight:600;
+            cursor:pointer;
+            transition:0.3s ease;
+        }
+
+        button:hover{
+            transform:translateY(-2px);
+            box-shadow:0 5px 15px rgba(255,77,109,0.4);
+        }
+
+        .cancel-btn{
+            text-decoration:none;
+            padding:14px 24px;
+            border-radius:14px;
+            background:white;
+            color:#2575fc;
+            font-size:16px;
+            font-weight:600;
+            transition:0.3s ease;
+        }
+
+        .cancel-btn:hover{
+            transform:translateY(-2px);
+            box-shadow:0 5px 15px rgba(255,255,255,0.3);
+        }
+
+        @media(max-width:500px){
+            .container{
+                width:90%;
+                padding:30px;
+            }
+
+            .buttons{
+                flex-direction:column;
+            }
+
+            button,
+            .cancel-btn{
+                width:100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background-blur blur1"></div>
+    <div class="background-blur blur2"></div>
+
+    <div class="container">
+
+        <h2>Delete Task</h2>
+
+        <div class="message">
+            Are you sure you want to delete
+            <span class="task-name">
+                "{{ task }}"
+            </span>
+            ?
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="buttons">
+
+                <button type="submit">
+                    Delete Task
+                </button>
+
+                <a href="/" class="cancel-btn">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
